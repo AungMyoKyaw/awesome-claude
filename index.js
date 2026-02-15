@@ -5,14 +5,14 @@
  * including tools, examples, documentation, and best practices.
  *
  * @author Aung Myo Kyaw
- * @version 0.0.1
+ * @version 0.0.4
  * @license MIT
  */
 
 export default class AwesomeClaude {
   constructor() {
     this.name = 'awesome-claude';
-    this.version = '0.0.1';
+    this.version = '0.0.4';
     this.description = 'A curated collection of awesome Claude resources, tools, and examples';
   }
 

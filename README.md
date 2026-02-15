@@ -360,7 +360,22 @@ The project uses modern development tools and libraries:
 - **.editorconfig**: Cross-editor configuration
 - **package.json**: NPM package configuration with comprehensive scripts
 
-## 🤝 Contributing
+## Security
+
+This package is designed with security in mind:
+
+- **No External Network Calls**: The CLI tool operates entirely locally without making network requests
+- **No Telemetry**: No usage data is collected or transmitted
+- **File Safety**: Only copies configuration files to user-specified directories
+- **No Hardcoded Secrets**: The codebase contains no sensitive credentials or API keys
+
+### Security Best Practices When Using This Tool
+
+- Review the configuration files before installation
+- Only install configuration files from trusted sources
+- The `.claudeignore` file includes patterns to exclude sensitive files (`.env`, credentials, etc.)
+
+## Contributing
 
 We welcome contributions! Here's how to get started:
 
