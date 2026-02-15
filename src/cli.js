@@ -9,7 +9,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Common configuration paths
+/**
+ * Common configuration paths for different platforms
+ * @type {Object.<string, Array<{name: string, path: string, disabled?: boolean}>>}
+ */
 const CONFIG_PATHS = {
   macos: [
     {
@@ -37,22 +40,25 @@ const CONFIG_PATHS = {
   ],
 };
 
-// Configuration files to install
+/**
+ * Configuration files to install
+ * @type {Array<{name: string, file: string, isDirectory?: boolean}>}
+ */
 const CONFIG_FILES = [
-  { name: 'CLAUDE.md - Main Configuration', file: 'CLAUDE.md', required: false },
-  {
-    name: '.claudeignore - Ignore Patterns',
-    file: '.claudeignore',
-    required: false,
-  },
+  { name: 'CLAUDE.md - Main Configuration', file: 'CLAUDE.md' },
+  { name: '.claudeignore - Ignore Patterns', file: '.claudeignore' },
   {
     name: 'commands/ - Slash Commands Directory (AI, Git, Development, etc.)',
     file: 'commands',
-    required: false,
     isDirectory: true,
   },
 ];
 
+/**
+ * Main setup function for Claude configuration
+ * Guides users through interactive CLI setup process
+ * @returns {Promise<void>}
+ */
 export async function setupClaudeConfig() {
   console.log(chalk.blue.bold('🚀 Welcome to Awesome Claude Configuration Setup!\n'));
 
@@ -112,6 +118,10 @@ export async function setupClaudeConfig() {
   }
 }
 
+/**
+ * Detects the current operating system platform
+ * @returns {string} Platform name ('macOS', 'Windows', 'Linux', or 'Unknown')
+ */
 function getPlatform() {
   const platform = process.platform;
   switch (platform) {
@@ -126,6 +136,11 @@ function getPlatform() {
   }
 }
 
+/**
+ * Prompts user to select an installation path
+ * @param {string} platform - The detected platform name
+ * @returns {Promise<string>} Selected installation path
+ */
 async function selectInstallationPath(platform) {
   const paths = CONFIG_PATHS[platform.toLowerCase()] || CONFIG_PATHS.linux;
 
@@ -143,6 +158,12 @@ async function selectInstallationPath(platform) {
   return choice;
 }
 
+/**
+ * Installs configuration files to the target path
+ * @param {string} targetPath - Destination directory for configuration files
+ * @param {Array<{name: string, file: string, isDirectory?: boolean}>} files - Files to install
+ * @returns {Promise<void>}
+ */
 async function installConfiguration(targetPath, files) {
   const spinner = ora('Installing configuration...').start();
 
@@ -181,11 +202,22 @@ async function installConfiguration(targetPath, files) {
   }
 }
 
+/**
+ * Creates a default configuration file with template content
+ * @param {string} filePath - Path where the file should be created
+ * @param {string} fileName - Name of the file to determine template content
+ * @returns {Promise<void>}
+ */
 async function createDefaultFile(filePath, fileName) {
   const defaultContent = getDefaultFileContent(fileName);
   await fs.writeFile(filePath, defaultContent, 'utf8');
 }
 
+/**
+ * Returns default content for configuration files
+ * @param {string} fileName - Name of the file
+ * @returns {string} Default file content
+ */
 function getDefaultFileContent(fileName) {
   switch (fileName) {
     case 'CLAUDE.md':

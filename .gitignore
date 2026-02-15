@@ -145,3 +145,32 @@ vite.config.ts.timestamp-*
 
 # macOS system files
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux system files
+*~
+
+# Editor/IDE files
+.idea/
+*.swp
+*.swo
+*.sublime-*
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Merge conflict files
+*.orig
+*.BACKUP.*
+*.BASE.*
+*.LOCAL.*
+*.REMOTE.*

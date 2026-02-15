@@ -52,15 +52,13 @@
   },
   "homepage": "https://github.com/AungMyoKyaw/awesome-claude#readme",
   "files": [
+    "bin/",
     "src/",
     "config/",
-    "docs/",
+    "index.js",
     "README.md",
     "LICENSE"
   ],
-  "config": {
-    "port": 3000
-  },
   "devDependencies": {
     "@eslint/js": "^9.37.0",
     "eslint": "^9.0.0",
